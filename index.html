@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Проверка попадания точки в область</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Лабораторная работа №1</h1>
+            <div class="student-info">
+                <p>ФИО: Резников Алексей Романович</p>
+                <p>Группа: P3213</p>
+                <p>Вариант: 475186</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="input-section">
+                <h2>Введите параметры</h2>
+                <form id="pointForm" method="POST">
+                    <div class="form-group">
+                        <label>Координата X:</label>
+                        <div class="radio-group">
+                            <label class="radio-label" for="x-2">
+                                <input type="radio" id="x-2" name="x" value="-2"> -2
+                            </label>
+                            <label class="radio-label" for="x-1.5">
+                                <input type="radio" id="x-1.5" name="x" value="-1.5"> -1.5
+                            </label>
+                            <label class="radio-label" for="x-1">
+                                <input type="radio" id="x-1" name="x" value="-1"> -1
+                            </label>
+                            <label class="radio-label" for="x-0.5">
+                                <input type="radio" id="x-0.5" name="x" value="-0.5"> -0.5
+                            </label>
+                            <label class="radio-label" for="x-0">
+                                <input type="radio" id="x-0" name="x" value="0"> 0
+                            </label>
+                            <label class="radio-label" for="x+0.5">
+                                <input type="radio" id="x+0.5" name="x" value="0.5"> 0.5
+                            </label>
+                            <label class="radio-label" for="x+1">
+                                <input type="radio" id="x+1" name="x" value="1"> 1
+                            </label>
+                            <label class="radio-label" for="x+1.5">
+                                <input type="radio" id="x+1.5" name="x" value="1.5"> 1.5
+                            </label>
+                            <label class="radio-label" for="x+2">
+                                <input type="radio" id="x+2" name="x" value="2"> 2
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="y-input">Координата Y:</label>
+                        <input type="text" id="y-input" name="y" placeholder="От -3 до 3" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="r-input">Радиус R:</label>
+                        <input type="text" id="r-input" name="r" placeholder="От 2 до 5" required>
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="submit-btn">Проверить</button>
+                </form>
+            </div>
+
+            <div class="graph-section">
+                <h2 id="graph-title">График области</h2>
+                <div class="graph-container">
+                    <!-- Картинка графика -->
+                    <img src="graph.png" alt="График области проверки попадания точки" class="graph-image" id="graph-image">
+                </div>
+            </div>
+
+            <div class="results-section">
+                <h2 id="results-title">Результаты проверки</h2>
+                
+                <div id="server-info" class="server-info">
+                    <p><strong>Текущее время сервера:</strong> <span id="server-time">-</span></p>
+                    <p><strong>Время выполнения:</strong> <span id="execution-time">-</span></p>
+                </div>
+
+                <table class="results-table" id="results-table">
+                    <thead>
+                        <tr>
+                            <th id="col-x">X</th>
+                            <th id="col-y">Y</th>
+                            <th id="col-r">R</th>
+                            <th id="col-result">Результат</th>
+                            <th id="col-time">Время запроса</th>
+                        </tr>
+                    </thead>
+                    <tbody id="results-body">
+                        <tr id="no-data-row">
+                            <td colspan="5" style="text-align: center; color: #7f8c8d;">
+                                Нет данных. Отправьте запрос для проверки точек.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p id="footer-text"> 2025 Лабораторная работа по веб-программированию</p>
+        </footer>
+    </div>
+
+    <script src="validation.js"></script>
+</body>
+</html>
